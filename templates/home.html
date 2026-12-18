@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/home.css" />
+  </head>
+  <body>
+    <div class="nav">
+      <h1>Welcome to Home Page</h1>
+      <form method="get">
+        <input
+          type="search"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search movies"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="div1">
+      {% if query %}
+        <div class="search-results">
+          <h2>Search results for "{{ query }}"</h2>
+
+          <div class="search-movies">
+            {% for i in results %}
+              <div class="b2">
+                <a href="{% url 'movie_details' i.id %}">
+                  <img
+                    src="/home/{{ i.cover_1.url }}"
+                    alt="{{ i.name }}"
+                    width="200"
+                    height="300"
+                  />
+                </a>
+                <p>{{ i.name }}</p>
+              </div>
+            {% empty %}
+              <p>No movies found.</p>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        {% for i in mov %}
+          <div class="b1">
+            <a href="{% url 'genre_details' i.name %}">
+              <img src="{{ i.img }}" alt="{{ i.name }}" width="200" height="300" />
+            </a>
+            <h2>{{ i.name }}</h2>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </body>
+</html>

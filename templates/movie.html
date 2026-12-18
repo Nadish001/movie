@@ -1,0 +1,31 @@
+
+
+<link rel="stylesheet" href="/static/css/movie.css" />
+<h1>{{name.des}}</h1>
+<div class="div1">
+  {%for i in mov%}
+  <div class="b1">
+    <a href="{% url 'movie_details' i.id %}">
+      <img
+        src="/home/{{ i.cover_1 }}"
+        alt="{{ i.name }}"
+        width="200"
+        height="300"
+      />
+    </a>
+
+    <h4>{{i.name}}</h4>
+    
+
+    
+  </div>
+  {% endfor %}
+</div>
+
+<!-- <p>Rating:{{i.rating}}</p> 
+    <p>Genre:{{i.genre}}</p> 
+    <p>Des:{{i.des}}</p>  -->
+
+<!-- {% if i.cover_2 %}
+        <img src="/home/{{ i.cover_2 }}" alt="{{ i.name }}" width="200" height="300">
+    {% endif %} -->
